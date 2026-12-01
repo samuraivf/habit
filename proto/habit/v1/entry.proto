@@ -1,0 +1,114 @@
+syntax = "proto3";
+
+package habit.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
+import "google/type/date.proto";
+import "habit/v1/date_range.proto";
+import "habit/v1/pagination.proto";
+import "habit/v1/rules.proto";
+import "habit/v1/target.proto";
+
+service EntryService {
+  rpc ListEntries(ListEntriesRequest) returns (ListEntriesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc CreateEntry(CreateEntryRequest) returns (CreateEntryResponse);
+  rpc UpdateEntry(UpdateEntryRequest) returns (UpdateEntryResponse);
+  rpc DeleteEntry(DeleteEntryRequest) returns (DeleteEntryResponse);
+  rpc SummarizeEntries(SummarizeEntriesRequest) returns (SummarizeEntriesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc SummarizePeriod(SummarizePeriodRequest) returns (SummarizePeriodResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+message Entry {
+  string id = 1;
+  string board_id = 2;
+  int64 amount = 3;
+  google.type.Date date = 4;
+  int64 version = 5;
+  google.protobuf.Timestamp create_time = 6;
+}
+
+message DailyTotal {
+  google.type.Date date = 1;
+  int64 amount = 2;
+  int32 entry_count = 3;
+}
+
+message ListEntriesRequest {
+  string board_id = 1 [(buf.validate.field).string.uuid = true];
+  DateRange dates = 2 [(buf.validate.field).required = true];
+  PageRequest page = 3;
+}
+
+message ListEntriesResponse {
+  repeated Entry entries = 1;
+  PageResponse page = 2;
+}
+
+message CreateEntryRequest {
+  string request_id = 1 [(buf.validate.field).string.uuid = true];
+  string board_id = 2 [(buf.validate.field).string.uuid = true];
+  int64 amount = 3 [(buf.validate.field).int64.(habit.v1.amount) = true];
+  google.type.Date date = 4 [(buf.validate.field).required = true];
+}
+
+message CreateEntryResponse {
+  Entry entry = 1;
+}
+
+message UpdateEntryRequest {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+  string board_id = 2 [(buf.validate.field).string.uuid = true];
+  int64 version = 3 [(buf.validate.field).int64.gt = 0];
+  int64 amount = 4 [(buf.validate.field).int64.(habit.v1.amount) = true];
+}
+
+message UpdateEntryResponse {
+  Entry entry = 1;
+}
+
+message DeleteEntryRequest {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+  string board_id = 2 [(buf.validate.field).string.uuid = true];
+  int64 version = 3 [(buf.validate.field).int64.gt = 0];
+}
+
+message DeleteEntryResponse {}
+
+message SummarizeEntriesRequest {
+  string board_id = 1 [(buf.validate.field).string.uuid = true];
+  DateRange dates = 2 [(buf.validate.field).required = true];
+}
+
+message SummarizeEntriesResponse {
+  repeated DailyTotal days = 1;
+  int64 total = 2;
+  int32 entry_count = 3;
+}
+
+message SummarizePeriodRequest {
+  string board_id = 1 [(buf.validate.field).string.uuid = true];
+  Period period = 2 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  google.type.Date date = 3 [(buf.validate.field).required = true];
+}
+
+message PeriodTotal {
+  DateRange dates = 1;
+  int64 total = 2;
+  int32 entry_count = 3;
+  Target target = 4;
+}
+
+message SummarizePeriodResponse {
+  PeriodTotal current = 1;
+  PeriodTotal previous = 2;
+}

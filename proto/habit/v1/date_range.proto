@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package habit.v1;
+
+import "buf/validate/validate.proto";
+import "google/type/date.proto";
+
+message DateRange {
+  google.type.Date start = 1 [(buf.validate.field).required = true];
+  google.type.Date end = 2 [(buf.validate.field).required = true];
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "printWidth": 100,
+  "sortImports": {},
+  "sortTailwindcss": {},
+  "ignorePatterns": ["dist", "coverage", "src/gen", "src/components/ui", "pnpm-lock.yaml"]
+}

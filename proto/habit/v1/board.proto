@@ -1,0 +1,143 @@
+syntax = "proto3";
+
+package habit.v1;
+
+import "buf/validate/validate.proto";
+import "google/type/date.proto";
+import "habit/v1/pagination.proto";
+import "habit/v1/rules.proto";
+import "habit/v1/target.proto";
+
+service BoardService {
+  rpc GetBoard(GetBoardRequest) returns (GetBoardResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc ListBoards(ListBoardsRequest) returns (ListBoardsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc CreateBoard(CreateBoardRequest) returns (CreateBoardResponse);
+  rpc UpdateBoard(UpdateBoardRequest) returns (UpdateBoardResponse);
+  rpc ArchiveBoard(ArchiveBoardRequest) returns (ArchiveBoardResponse);
+  rpc RestoreBoard(RestoreBoardRequest) returns (RestoreBoardResponse);
+  rpc SetBoardTarget(SetBoardTargetRequest) returns (SetBoardTargetResponse);
+}
+
+message Board {
+  string id = 1;
+  string name = 2;
+  string unit = 3;
+  string unit_singular = 10;
+  int64 click_amount = 4;
+  BoardColor color = 5;
+  bool archived = 6;
+  int64 version = 7;
+  Target target = 8;
+  ScheduledTarget scheduled_target = 9;
+}
+
+message ScheduledTarget {
+  Target target = 1;
+  google.type.Date start = 2;
+}
+
+enum BoardColor {
+  BOARD_COLOR_UNSPECIFIED = 0;
+  BOARD_COLOR_TEAL = 1;
+  BOARD_COLOR_BLUE = 2;
+  BOARD_COLOR_VIOLET = 3;
+  BOARD_COLOR_ROSE = 4;
+  BOARD_COLOR_AMBER = 5;
+  BOARD_COLOR_GREEN = 6;
+}
+
+message GetBoardRequest {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+}
+
+message GetBoardResponse {
+  Board board = 1;
+}
+
+message ListBoardsRequest {
+  PageRequest page = 1;
+  bool archived = 2;
+}
+
+message ListBoardsResponse {
+  repeated Board boards = 1;
+  PageResponse page = 2;
+}
+
+message CreateBoardRequest {
+  string request_id = 1 [(buf.validate.field).string.uuid = true];
+  string name = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 60
+    [habit.v1.board_name]: true
+  }];
+  string unit = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 16
+    [habit.v1.unit_word]: true
+  }];
+  string unit_singular = 7 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 16
+    [habit.v1.unit_word]: true
+  }];
+  int64 click_amount = 4 [(buf.validate.field).int64.(habit.v1.amount) = true];
+  BoardColor color = 5 [(buf.validate.field).enum.defined_only = true];
+  Target target = 6;
+}
+
+message CreateBoardResponse {
+  Board board = 1;
+}
+
+message UpdateBoardRequest {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+  int64 version = 2 [(buf.validate.field).int64.gt = 0];
+  optional string name = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 60
+    [habit.v1.board_name]: true
+  }];
+  optional int64 click_amount = 4 [(buf.validate.field).int64.(habit.v1.amount) = true];
+  optional BoardColor color = 5 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+}
+
+message UpdateBoardResponse {
+  Board board = 1;
+}
+
+message ArchiveBoardRequest {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+  int64 version = 2 [(buf.validate.field).int64.gt = 0];
+}
+
+message ArchiveBoardResponse {
+  Board board = 1;
+}
+
+message RestoreBoardRequest {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+  int64 version = 2 [(buf.validate.field).int64.gt = 0];
+}
+
+message RestoreBoardResponse {
+  Board board = 1;
+}
+
+message SetBoardTargetRequest {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+  int64 version = 2 [(buf.validate.field).int64.gt = 0];
+  Target target = 3;
+  bool apply_to_current_period = 4;
+}
+
+message SetBoardTargetResponse {
+  Board board = 1;
+}

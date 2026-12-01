@@ -1,0 +1,121 @@
+version: "2"
+
+linters:
+  default: standard
+  enable:
+    - asasalint
+    - bodyclose
+    - containedctx
+    - contextcheck
+    - durationcheck
+    - errname
+    - errorlint
+    - exhaustive
+    - fatcontext
+    - forcetypeassert
+    - gocheckcompilerdirectives
+    - gochecknoinits
+    - gocognit
+    - gocritic
+    - gosec
+    - inamedparam
+    - iotamixing
+    - makezero
+    - modernize
+    - musttag
+    - nilerr
+    - nilnesserr
+    - nilnil
+    - noctx
+    - nolintlint
+    - predeclared
+    - protogetter
+    - reassign
+    - recvcheck
+    - revive
+    - sloglint
+    - testifylint
+    - thelper
+    - tparallel
+    - unconvert
+    - wrapcheck
+    - unparam
+    - usestdlibvars
+    - usetesting
+    - wsl_v5
+
+  exclusions:
+    rules:
+      - path: _test\.go$
+        linters:
+          - gocognit
+          - gosec
+      - path: ^internal/testutils/
+        linters:
+          - gosec
+
+  settings:
+    govet:
+      enable:
+        - nilness
+        - unusedwrite
+    exhaustive:
+      default-signifies-exhaustive: true
+    nolintlint:
+      require-specific: true
+    wrapcheck:
+      ignore-package-globs:
+        - github.com/samuraivf/habit/internal/database/repository
+        - github.com/samuraivf/habit/internal/domain/*
+        - github.com/samuraivf/habit/internal/services/*
+        - github.com/samuraivf/habit/internal/transport/converters
+      ignore-sigs:
+        - .Errorf(
+        - errors.New(
+        - errors.Unwrap(
+        - errors.Join(
+        - failure.New(
+        - failure.Invalid(
+        - connectrpc.com/connect/v2.NewError(
+        - .WithDetail(
+    revive:
+      enable-default-rules: true
+      rules:
+        - name: argument-limit
+          arguments: [5]
+        - name: exported
+          disabled: true
+        - name: package-comments
+          disabled: true
+    sloglint:
+      attr-only: true
+      context: scope
+      static-msg: true
+      msg-style: lowercased
+      key-naming-case: snake
+      forbidden-keys:
+        - time
+        - level
+        - msg
+        - source
+      args-on-sep-lines: true
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
+formatters:
+  enable:
+    - gci
+    - gofumpt
+    - goimports
+    - golines
+  settings:
+    golines:
+      max-len: 120
+      reformat-tags: false
+    gci:
+      sections:
+        - standard
+        - default
+        - localmodule

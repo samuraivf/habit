@@ -1,0 +1,210 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "import", "promise", "react", "jsx-a11y"],
+  "jsPlugins": ["./lint/design-classes.ts"],
+  "options": {
+    "typeAware": true,
+    "denyWarnings": true,
+    "reportUnusedDisableDirectives": "error",
+    "respectEslintDisableDirectives": false
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error",
+    "pedantic": "error",
+    "style": "error"
+  },
+  "rules": {
+    "eslint/func-style": ["error", "declaration", { "allowArrowFunctions": true }],
+    "eslint/no-console": "error",
+    "eslint/no-empty-function": "error",
+    "eslint/no-var": "error",
+    "eslint/one-var": ["error", "never"],
+    "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
+    "import/no-default-export": "error",
+    "import/no-duplicates": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "react/only-export-components": "error",
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-import-type-side-effects": "error",
+    "typescript/no-invalid-void-type": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/promise-function-async": "error",
+    "typescript/strict-boolean-expressions": "error",
+    "unicorn/filename-case": ["error", { "case": "kebabCase" }],
+    "react/forbid-elements": [
+      "error",
+      {
+        "forbid": [
+          {
+            "element": "input",
+            "message": "Use Input or SuffixInput from components so fields share the design's look, focus ring and error state."
+          },
+          {
+            "element": "select",
+            "message": "Native selects ignore the design and differ per platform. Use Segmented, a radio group or the Command picker."
+          },
+          {
+            "element": "datalist",
+            "message": "Native suggestion lists ignore the design. Use the Command picker."
+          },
+          {
+            "element": "textarea",
+            "message": "Add a textarea component under components/ui first, so text areas share the field style."
+          },
+          {
+            "element": "dialog",
+            "message": "Use Dialog from components/ui so dialogs share focus handling, animation and layout."
+          }
+        ]
+      }
+    ],
+    "react/forbid-dom-props": [
+      "error",
+      {
+        "forbid": [
+          {
+            "propName": "required",
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          },
+          {
+            "propName": "pattern",
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          },
+          {
+            "propName": "minLength",
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          },
+          {
+            "propName": "maxLength",
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          },
+          {
+            "propName": "min",
+            "disallowedFor": ["input"],
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          },
+          {
+            "propName": "max",
+            "disallowedFor": ["input"],
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          },
+          {
+            "propName": "step",
+            "disallowedFor": ["input"],
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          }
+        ]
+      }
+    ],
+    "react/forbid-component-props": [
+      "error",
+      {
+        "forbid": [
+          {
+            "propName": "type",
+            "disallowedFor": ["Input", "SuffixInput"],
+            "message": "Fields are text inputs. Use DatePicker for dates and inputMode=\"decimal\" with a zod schema for amounts, because native date and number inputs ignore the design."
+          },
+          {
+            "propName": "required",
+            "disallowedFor": ["Input", "SuffixInput"],
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          },
+          {
+            "propName": "pattern",
+            "disallowedFor": ["Input", "SuffixInput"],
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          },
+          {
+            "propName": "min",
+            "disallowedFor": ["Input", "SuffixInput"],
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          },
+          {
+            "propName": "max",
+            "disallowedFor": ["Input", "SuffixInput"],
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          },
+          {
+            "propName": "minLength",
+            "disallowedFor": ["Input", "SuffixInput"],
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          },
+          {
+            "propName": "maxLength",
+            "disallowedFor": ["Input", "SuffixInput"],
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          },
+          {
+            "propName": "step",
+            "disallowedFor": ["Input", "SuffixInput"],
+            "message": "Native validation shows browser popups that ignore the design. Validate with the zod schema and show the message with FormField."
+          }
+        ]
+      }
+    ],
+    "jsx-a11y/no-autofocus": "error",
+    "design/type-scale": "error",
+    "design/no-truncate": "error",
+    "design/design-colors": "error",
+    "design/focus-outline": "error",
+
+    "eslint/capitalized-comments": "off",
+    "eslint/id-length": "off",
+    "eslint/max-lines": "off",
+    "eslint/max-lines-per-function": "off",
+    "eslint/max-params": "off",
+    "eslint/max-statements": "off",
+    "eslint/no-duplicate-imports": "off",
+    "eslint/no-magic-numbers": "off",
+    "eslint/no-ternary": "off",
+    "eslint/prefer-named-capture-group": "off",
+    "eslint/require-await": "off",
+    "eslint/sort-imports": "off",
+    "eslint/sort-keys": "off",
+    "import/exports-last": "off",
+    "import/group-exports": "off",
+    "import/max-dependencies": "off",
+    "import/no-named-export": "off",
+    "import/prefer-default-export": "off",
+    "react/hook-use-state": "off",
+    "react/jsx-handler-names": "off",
+    "react/jsx-max-depth": "off",
+    "react/jsx-props-no-spreading": "off",
+    "react/react-in-jsx-scope": "off",
+    "typescript/prefer-readonly-parameter-types": "off",
+    "typescript/require-await": "off",
+    "unicorn/max-nested-calls": "off",
+    "unicorn/no-null": "off"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "tests/**"],
+      "plugins": ["vitest"],
+      "rules": {
+        "vitest/prefer-strict-equal": "error",
+        "vitest/prefer-describe-function-title": "off",
+        "vitest/max-expects": "off",
+        "vitest/no-importing-vitest-globals": "off",
+        "vitest/prefer-expect-assertions": "off",
+        "vitest/prefer-to-be-falsy": "off",
+        "vitest/prefer-to-be-truthy": "off"
+      }
+    },
+    {
+      "files": ["*.config.ts", "lint/*.ts"],
+      "rules": {
+        "import/no-default-export": "off",
+        "import/no-nodejs-modules": "off"
+      }
+    }
+  ],
+  "settings": {
+    "jsx-a11y": { "components": { "Button": "button" } }
+  },
+  "ignorePatterns": ["dist", "coverage", "src/gen", "src/components/ui"]
+}

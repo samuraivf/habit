@@ -1,0 +1,26 @@
+version: v2
+
+clean: true
+
+managed:
+  enabled: true
+  override:
+    - file_option: go_package_prefix
+      value: github.com/samuraivf/habit/internal/gen
+  disable:
+    - module: buf.build/googleapis/googleapis
+    - module: buf.build/bufbuild/protovalidate
+
+plugins:
+  - local: [go, run, google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12]
+    out: internal/gen
+    opt: paths=source_relative
+  - local: [go, run, connectrpc.com/connect/v2/cmd/protoc-gen-connect-go@v2.0.2]
+    out: internal/gen
+    opt: paths=source_relative
+  - local: web/node_modules/.bin/protoc-gen-es
+    include_imports: true
+    out: web/src/gen
+    opt:
+      - target=ts
+      - erasable_syntax=true

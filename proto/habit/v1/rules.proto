@@ -1,0 +1,40 @@
+edition = "2023";
+
+package habit.v1;
+
+import "buf/validate/validate.proto";
+
+extend buf.validate.StringRules {
+  bool board_name = 1003 [(buf.validate.predefined) = {
+    cel: [
+      {
+        id: "string.board_name.start"
+        message: "must start with a letter or number"
+        expression: "!rule || this.matches(r\"^[\\p{L}\\p{N}]\")"
+      },
+      {
+        id: "string.board_name.characters"
+        message: "must contain only letters, numbers, spaces and - ' & . , ( ) +"
+        expression: "!rule || this.matches(r\"^[\\p{L}\\p{M}\\p{N}'&.,()+ -]*$\")"
+      },
+      {
+        id: "string.board_name.spaces"
+        message: "must use single spaces between words"
+        expression: "!rule || (!this.contains('  ') && !this.endsWith(' '))"
+      }
+    ]
+  }];
+  bool unit_word = 1004 [(buf.validate.predefined).cel = {
+    id: "string.unit_word"
+    message: "must be one word of letters"
+    expression: "!rule || this.matches(r\"^\\p{L}[\\p{L}\\p{M}]*$\")"
+  }];
+}
+
+extend buf.validate.Int64Rules {
+  bool amount = 1002 [(buf.validate.predefined).cel = {
+    id: "int64.amount"
+    message: "must be greater than 0 and less than 1000000000000"
+    expression: "!rule || (this > 0 && this < 1000000000000)"
+  }];
+}

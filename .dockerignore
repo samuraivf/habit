@@ -1,0 +1,14 @@
+**/.env
+**/.env.*
+**/.npmrc
+**/node_modules
+.git
+.claude
+.idea
+.vscode
+build
+e2e
+tests
+web/dist
+habit
+serve

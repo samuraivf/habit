@@ -1,0 +1,85 @@
+name: habit-e2e
+
+x-app: &app
+  image: localhost/habit-e2e:latest
+  build:
+    context: ..
+  network_mode: host
+  environment: &app-environment
+    ENVIRONMENT: development
+    DB_HOST: 127.0.0.1
+    DB_PORT: '5433'
+    DB_NAME: habit
+    DB_USER: habit
+    DB_PASSWORD: habit
+    DB_SSLMODE: disable
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: habit
+      POSTGRES_USER: habit
+      POSTGRES_PASSWORD: habit
+    ports:
+      - '127.0.0.1:5433:5432'
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U habit -d habit]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  identity-provider:
+    image: ghcr.io/navikt/mock-oauth2-server:6.1.4
+    environment:
+      JSON_CONFIG: '{"interactiveLogin":true}'
+    ports:
+      - '127.0.0.1:8090:8080'
+    healthcheck:
+      test:
+        [
+          CMD,
+          wget,
+          -q,
+          -O,
+          /dev/null,
+          http://127.0.0.1:8080/default/.well-known/openid-configuration,
+        ]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  migrate:
+    <<: *app
+    command: [migrate]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  app:
+    <<: *app
+    command: [serve]
+    environment:
+      <<: *app-environment
+      PORT: '8087'
+      BASE_URL: http://127.0.0.1:8087
+      AUTH_ISSUER: http://127.0.0.1:8090/default
+      AUTH_CLIENT_ID: habit
+      AUTH_CLIENT_SECRET: habit-e2e-secret
+      AUTH_REDIRECT_URL: http://127.0.0.1:8087/auth/callback
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      identity-provider:
+        condition: service_healthy
+
+  browsers:
+    image: mcr.microsoft.com/playwright:v1.64.1-noble
+    init: true
+    user: pwuser
+    working_dir: /home/pwuser
+    network_mode: host
+    ipc: host
+    command: [npx, --yes, playwright@1.64.1, run-server, --host, 127.0.0.1, --port, '3000']

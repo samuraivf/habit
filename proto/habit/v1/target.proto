@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package habit.v1;
+
+import "buf/validate/validate.proto";
+import "habit/v1/rules.proto";
+
+enum Period {
+  PERIOD_UNSPECIFIED = 0;
+  PERIOD_DAY = 1;
+  PERIOD_WEEK = 2;
+  PERIOD_MONTH = 3;
+  PERIOD_YEAR = 4;
+}
+
+message Target {
+  Period period = 1 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  int64 amount = 2 [(buf.validate.field).int64.(habit.v1.amount) = true];
+}

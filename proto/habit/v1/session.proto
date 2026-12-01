@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package habit.v1;
+
+import "buf/validate/validate.proto";
+import "google/type/dayofweek.proto";
+
+service SessionService {
+  rpc GetSession(GetSessionRequest) returns (GetSessionResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc UpdateWorkspace(UpdateWorkspaceRequest) returns (UpdateWorkspaceResponse);
+}
+
+message Session {
+  string display_name = 1;
+  string csrf_token = 2;
+  Workspace workspace = 3;
+}
+
+message Workspace {
+  string id = 1;
+  string time_zone = 2;
+  google.type.DayOfWeek week_start = 3;
+}
+
+message GetSessionRequest {}
+
+message GetSessionResponse {
+  Session session = 1;
+}
+
+message UpdateWorkspaceRequest {
+  option (buf.validate.message).cel = {
+    id: "update_workspace.change"
+    message: "set time_zone or week_start"
+    expression: "has(this.time_zone) || has(this.week_start)"
+  };
+
+  optional string time_zone = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 64
+  }];
+  optional google.type.DayOfWeek week_start = 2 [(buf.validate.field).enum = {
+    in: [
+      1,
+      6,
+      7
+    ]
+  }];
+}
+
+message UpdateWorkspaceResponse {
+  Workspace workspace = 1;
+}

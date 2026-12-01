@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [],
+  "jsPlugins": ["./lint/design-classes.ts"],
+  "categories": {
+    "correctness": "off"
+  },
+  "rules": {
+    "design/type-scale": "error",
+    "design/no-truncate": "error",
+    "design/design-colors": "error",
+    "design/focus-outline": "error"
+  }
+}

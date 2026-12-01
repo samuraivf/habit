@@ -1,0 +1,10 @@
+.env
+
+/build/
+
+/web/node_modules/
+/web/dist/
+/web/coverage/
+/web/.vitest/
+
+.claude/settings.local.json
