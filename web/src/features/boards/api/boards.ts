@@ -96,7 +96,7 @@ export async function setBoardTarget(
     id: board.id,
     version: board.version,
     applyToCurrentPeriod,
-    ...(target ? { target: toTargetMessage(target) } : {}),
+    target: target ? toTargetMessage(target) : undefined,
   });
 
   return savedVersion(board, response.board);

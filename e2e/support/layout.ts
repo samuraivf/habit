@@ -27,10 +27,13 @@ export async function expectBelow(field: Locator, message: Locator): Promise<voi
 
 export async function expectNoInnerHorizontalScroll(element: Locator): Promise<void> {
   const overflowing = await element.evaluate((root) =>
-    [root, ...root.querySelectorAll('*')]
-      .filter((node) => node.scrollWidth > node.clientWidth && node.clientWidth > 0)
-      .filter((node) => ['auto', 'scroll'].includes(getComputedStyle(node).overflowX))
-      .map((node) => `${node.tagName} ${String(node.scrollWidth)} > ${String(node.clientWidth)}`),
+    [root, ...root.querySelectorAll('*')].flatMap((node) =>
+      node.scrollWidth > node.clientWidth &&
+      node.clientWidth > 0 &&
+      ['auto', 'scroll'].includes(getComputedStyle(node).overflowX)
+        ? [`${node.tagName} ${String(node.scrollWidth)} > ${String(node.clientWidth)}`]
+        : [],
+    ),
   );
 
   expect(overflowing).toEqual([]);

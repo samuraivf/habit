@@ -13,7 +13,7 @@ function shownTheme(): string {
 }
 
 function fadingElements(): number {
-  return document.getAnimations().filter((animation) => animation instanceof CSSTransition).length;
+  return document.getAnimations().filter((animation) => 'transitionProperty' in animation).length;
 }
 
 function recordFrames(count: number): string[] {

@@ -1,9 +1,9 @@
 import type { Page } from '@playwright/test';
 
 export type BusyTimes = {
-  submitted?: number;
-  shown?: number;
-  hidden?: number;
+  submitted: number | undefined;
+  shown: number | undefined;
+  hidden: number | undefined;
 };
 
 export async function watchBusyText(page: Page, text: string): Promise<void> {
@@ -59,8 +59,12 @@ export async function busyTimes(page: Page): Promise<BusyTimes> {
   }));
 
   return {
-    ...(marks.submitted === undefined ? {} : { submitted: Number(marks.submitted) }),
-    ...(marks.shown === undefined ? {} : { shown: Number(marks.shown) }),
-    ...(marks.hidden === undefined ? {} : { hidden: Number(marks.hidden) }),
+    submitted: markTime(marks.submitted),
+    shown: markTime(marks.shown),
+    hidden: markTime(marks.hidden),
   };
+}
+
+function markTime(mark: string | undefined): number | undefined {
+  return mark === undefined ? undefined : Number(mark);
 }

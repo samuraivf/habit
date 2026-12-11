@@ -1,7 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["eslint", "typescript", "unicorn", "oxc", "import", "promise", "react", "jsx-a11y"],
-  "jsPlugins": ["./lint/design-classes.ts"],
+  "jsPlugins": [
+    "./lint/design-classes.ts",
+    { "name": "@nkzw", "specifier": "@nkzw/eslint-plugin" },
+    { "name": "quality", "specifier": "@nkzw/oxlint-config/quality/index.js" },
+    { "name": "no-only-tests", "specifier": "eslint-plugin-no-only-tests" }
+  ],
   "options": {
     "typeAware": true,
     "denyWarnings": true,
@@ -152,6 +157,38 @@
     "design/no-truncate": "error",
     "design/design-colors": "error",
     "design/focus-outline": "error",
+    "@nkzw/no-instanceof": "error",
+    "@nkzw/require-use-effect-arguments": "error",
+    "eslint/no-empty": "error",
+    "eslint/no-regex-spaces": "error",
+    "eslint/no-useless-assignment": "error",
+    "import/export": "error",
+    "no-only-tests/no-only-tests": "error",
+    "oxc/bad-bitwise-operator": "error",
+    "promise/no-return-in-finally": "error",
+    "quality/no-array-filter-map": "error",
+    "quality/no-chained-type-assertions": "error",
+    "quality/no-conditional-empty-object-spread": "error",
+    "quality/no-known-value-widening": "error",
+    "quality/no-object-parameters": "error",
+    "quality/no-reduce-accumulator-copy": "error",
+    "quality/no-reflect-apply": "error",
+    "quality/no-reflect-get": "error",
+    "quality/no-unknown-returns": "error",
+    "quality/no-unknown-type-aliases": "error",
+    "quality/no-unsafe-dictionary-type": "error",
+    "quality/no-widen-then-assert": "error",
+    "react/button-has-type": "error",
+    "react/no-unknown-property": "error",
+    "react/require-render-return": "error",
+    "react/unsupported-syntax": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/use-unknown-in-catch-callback-variable": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
+    "unicorn/no-magic-array-flat-depth": "error",
+    "unicorn/prefer-node-protocol": "error",
+    "unicorn/prefer-number-properties": "error",
 
     "eslint/capitalized-comments": "off",
     "eslint/id-length": "off",
@@ -182,6 +219,13 @@
     "unicorn/no-null": "off"
   },
   "overrides": [
+    {
+      "files": ["**/*.js"],
+      "env": { "browser": true },
+      "rules": {
+        "eslint/no-undef": "error"
+      }
+    },
     {
       "files": ["**/*.test.ts", "**/*.test.tsx", "tests/**"],
       "plugins": ["vitest"],
