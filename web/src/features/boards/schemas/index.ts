@@ -55,6 +55,13 @@ function checkAmount(check: AmountCheck, context: z.RefinementCtx) {
   }
 }
 
+function checkClickAmount(value: string, units: Units, context: z.RefinementCtx) {
+  checkAmount(
+    { value, limits: unitLimits(units.unit), units, per: '', path: ['clickAmount'] },
+    context,
+  );
+}
+
 export const boardSchema = z
   .object({
     name: boardName,
@@ -63,21 +70,22 @@ export const boardSchema = z
     color: z.enum(boardColors),
   })
   .superRefine((board, context) => {
-    checkAmount(
-      {
-        value: board.clickAmount,
-        limits: unitLimits(board.unit),
-        units: unitsOf(board.unit),
-        per: '',
-        path: ['clickAmount'],
-      },
-      context,
-    );
+    checkClickAmount(board.clickAmount, unitsOf(board.unit), context);
   });
 
 export const renameSchema = z.object({
   name: boardName,
 });
+
+export function clickAmountSchema(units: Units) {
+  return z
+    .object({
+      clickAmount: amount,
+    })
+    .superRefine((input, context) => {
+      checkClickAmount(input.clickAmount, units, context);
+    });
+}
 
 export function targetSchema(units: Units) {
   return z

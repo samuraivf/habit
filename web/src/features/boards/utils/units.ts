@@ -165,14 +165,19 @@ export function amountText(value: string, limits: UnitLimits): string {
 
 const groupedThousands = /^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d*)?$/u;
 
-export function amountValue(text: string): string {
+function decimalPoint(text: string): string {
   if (groupedThousands.test(text)) {
     return text.replaceAll(',', '');
   }
 
-  const decimal = /^\d*,\d*$/u.test(text) ? text.replace(',', '.') : text;
+  return /^\d*,\d*$/u.test(text) ? text.replace(',', '.') : text;
+}
 
-  return decimal.startsWith('.') ? `0${decimal}` : decimal;
+export function amountValue(text: string): string {
+  const decimal = decimalPoint(text);
+  const complete = decimal.endsWith('.') ? decimal.slice(0, -1) : decimal;
+
+  return complete.startsWith('.') ? `0${complete}` : complete;
 }
 
 export type AmountProblem = 'empty' | 'format' | 'zero' | 'decimals' | 'too-large';
@@ -289,8 +294,7 @@ export function entryMessage(
 ): string | null {
   const problem = amountProblem(value, limits);
   const tooLarge =
-    problem === 'too-large' ||
-    (problem === null && toThousandths(value.replace(/\.$/u, '')) > toThousandths(room));
+    problem === 'too-large' || (problem === null && toThousandths(value) > toThousandths(room));
 
   if (tooLarge) {
     return `Use at most ${roomLabel(room, units)} for this day.`;

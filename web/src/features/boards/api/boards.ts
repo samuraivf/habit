@@ -54,26 +54,24 @@ export async function createBoard(
   });
 }
 
-export async function changeBoardColor(
+export type BoardChanges = {
+  name?: string;
+  clickAmount?: string;
+  color?: BoardColor;
+};
+
+export async function changeBoard(
   clients: BoardClients,
   board: Board,
-  color: BoardColor,
+  changes: BoardChanges,
 ): Promise<bigint> {
   const response = await clients.boards.updateBoard({
     id: board.id,
     version: board.version,
-    color: toColorMessage(color),
+    name: changes.name,
+    clickAmount: changes.clickAmount === undefined ? undefined : toThousandths(changes.clickAmount),
+    color: changes.color === undefined ? undefined : toColorMessage(changes.color),
   });
-
-  return savedVersion(board, response.board);
-}
-
-export async function renameBoard(
-  clients: BoardClients,
-  board: Board,
-  name: string,
-): Promise<bigint> {
-  const response = await clients.boards.updateBoard({ id: board.id, version: board.version, name });
 
   return savedVersion(board, response.board);
 }

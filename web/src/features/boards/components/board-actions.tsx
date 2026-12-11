@@ -1,4 +1,4 @@
-import { Archive, Ellipsis, Palette, Pencil } from 'lucide-react';
+import { Archive, CirclePlus, Ellipsis, Palette, Pencil } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -11,7 +11,7 @@ import {
 
 import type { Board } from '../types';
 
-export type BoardDialog = 'color' | 'target' | 'rename';
+export type BoardDialog = 'color' | 'target' | 'rename' | 'click-amount';
 
 type MenuDialog = Exclude<BoardDialog, 'target'>;
 
@@ -52,6 +52,15 @@ export function BoardActions({ board, onOpen, onArchive }: BoardActionsProps) {
         >
           <Pencil aria-hidden="true" />
           Rename
+        </DropdownMenuItem>
+
+        <DropdownMenuItem
+          onSelect={() => {
+            onOpen('click-amount');
+          }}
+        >
+          <CirclePlus aria-hidden="true" />
+          Change amount per tap
         </DropdownMenuItem>
 
         <DropdownMenuSeparator />

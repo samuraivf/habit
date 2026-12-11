@@ -118,6 +118,9 @@ describe('amount reading', () => {
     [',5', hours, '0.5'],
     ['1,50', hours, '1.50'],
     ['12', hours, '12'],
+    ['2.', hours, '2'],
+    ['1,', hours, '1'],
+    ['1,500.', unitLimits('steps'), '1500'],
   ])('reads %j typed key by key as %j', (keys, limits, value) => {
     expect(typed(keys, limits)).toBe(value);
   });

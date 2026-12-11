@@ -13,6 +13,7 @@ import { recordedDay } from '../utils/progress';
 import { canAdd, dayLimitNote, unitLimits } from '../utils/units';
 import { BoardActions } from './board-actions';
 import type { BoardDialog } from './board-actions';
+import { ClickAmountDialog } from './click-amount-dialog';
 import { ColorDialog } from './color-dialog';
 import { PeriodSummary } from './period-summary';
 import { RecordButton } from './record-button';
@@ -152,6 +153,10 @@ export function BoardCard({
 
       {dialog === 'rename' && (
         <RenameDialog board={board} hidden={sessionExpired} onClose={closeDialog} />
+      )}
+
+      {dialog === 'click-amount' && (
+        <ClickAmountDialog board={board} hidden={sessionExpired} onClose={closeDialog} />
       )}
     </article>
   );
