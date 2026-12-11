@@ -6,7 +6,22 @@
       "Bash(pnpm --dir web test *)",
       "Bash(pnpm --dir web build)",
       "Bash(docker compose -f tests/system/compose.yaml *)",
-      "Bash(docker ps *)"
-    ]
+      "Bash(docker ps *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git rebase *)",
+      "Bash(GIT_SEQUENCE_EDITOR=: git rebase *)",
+      "Bash(git switch *)",
+      "Bash(git checkout -b *)",
+      "Bash(git branch *)",
+      "Bash(git restore *)",
+      "Bash(git stash *)",
+      "Bash(make *)"
+    ],
+    "deny": ["Bash(git push *)"]
   }
 }
