@@ -9,7 +9,7 @@ type ClassRule = { pattern: RegExp; message: string };
 const palette =
   'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose';
 
-const classRules: Record<string, ClassRule> = {
+const classRules = {
   'type-scale': {
     pattern: /(?:^|[\s:])text-(?:xs|sm|base|lg|xl|\dxl|\[[\d.]+(?:px|rem|em)\])(?=\s|$)/u,
     message:
@@ -33,7 +33,7 @@ const classRules: Record<string, ClassRule> = {
     message:
       'Focus shows the global 2 px --focus outline. A ring or shadow focus style replaces it.',
   },
-};
+} satisfies Record<string, ClassRule>;
 
 function classRule({ pattern, message }: ClassRule) {
   function check(context: Context, node: Node, text: unknown) {

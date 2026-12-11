@@ -1,11 +1,13 @@
 (() => {
-  let stored = 'system';
-
-  try {
-    stored = localStorage.getItem('habit.theme') ?? 'system';
-  } catch {
-    stored = 'system';
+  function storedTheme() {
+    try {
+      return localStorage.getItem('habit.theme') ?? 'system';
+    } catch {
+      return 'system';
+    }
   }
+
+  const stored = storedTheme();
 
   const dark =
     stored === 'dark' ||

@@ -8,12 +8,21 @@ importers:
 
   .:
     devDependencies:
+      '@nkzw/eslint-plugin':
+        specifier: 3.0.0
+        version: 3.0.0
+      '@nkzw/oxlint-config':
+        specifier: 4.1.2
+        version: 4.1.2(oxlint@1.94.0(oxlint-tsgolint@7.0.2007))
       '@playwright/test':
         specifier: 1.64.1
         version: 1.64.1
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
+      eslint-plugin-no-only-tests:
+        specifier: 3.4.0
+        version: 3.4.0
       oxfmt:
         specifier: 0.79.0
         version: 0.79.0
@@ -28,6 +37,31 @@ importers:
         version: 6.0.2
 
 packages:
+
+  '@nkzw/eslint-plugin@3.0.0':
+    resolution: {integrity: sha512-J6Ms/OzUxx7BNBggCKOqFWbESgAJYjvXvekCjjpxVJA2fBv5xOsC5P+2WDYqQUMCvDOU3GxBgG/jrmbqf+/wQA==}
+    peerDependencies:
+      eslint: '>= 9'
+    peerDependenciesMeta:
+      eslint:
+        optional: true
+
+  '@nkzw/oxlint-config@4.1.2':
+    resolution: {integrity: sha512-xp9e9SwGBqhNqk3aGNpttZXmUeB9LOLlPEGwsOCGr31BGQQ7zHfF9IUjWAyMgjjzFAqbH4RbTBxxKp5DuoraOg==}
+    peerDependencies:
+      eslint-plugin-perfectionist: ^5.14.0
+      oxlint: '>=1.94.0'
+      tsrs: '>=0.25.0-ts7.1.0-beta || ^7.1.0-beta.tsrs2'
+      vite-plus: '>=1.7.0'
+    peerDependenciesMeta:
+      eslint-plugin-perfectionist:
+        optional: true
+      oxlint:
+        optional: true
+      tsrs:
+        optional: true
+      vite-plus:
+        optional: true
 
   '@oxfmt/binding-android-arm-eabi@0.79.0':
     resolution: {integrity: sha512-xOCQ/rvokUXs8SxOQY5Wy2ukPaZJZ0PmdJovN0ryB1c8DVEtbcvliLdYtINUYh8QOTpmBOctIisSJk9tvh+J6w==}
@@ -311,6 +345,10 @@ packages:
   '@types/node@26.6.11':
     resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
+  eslint-plugin-no-only-tests@3.4.0:
+    resolution: {integrity: sha512-4S3/9Nb7A2tiMcpzEQE9bQSlpeOz6WJkgryBuou/SA8W2x2c8Zf4j0NvTKBjv6qNhF9T79tmkecm/0CHqV0UGg==}
+    engines: {node: '>=5.0.0'}
+
   oxfmt@0.79.0:
     resolution: {integrity: sha512-92iLHGxAgtYk6jLp/1ZBnEeABveNduHZgMDQj7tyqO9iafuJG3q+YHJq0R5Aa4YT+E6xswMQXdmPZYMwynS8ig==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -367,6 +405,17 @@ packages:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
 snapshots:
+
+  '@nkzw/eslint-plugin@3.0.0': {}
+
+  '@nkzw/oxlint-config@4.1.2(oxlint@1.94.0(oxlint-tsgolint@7.0.2007))':
+    dependencies:
+      '@nkzw/eslint-plugin': 3.0.0
+      eslint-plugin-no-only-tests: 3.4.0
+    optionalDependencies:
+      oxlint: 1.94.0(oxlint-tsgolint@7.0.2007)
+    transitivePeerDependencies:
+      - eslint
 
   '@oxfmt/binding-android-arm-eabi@0.79.0':
     optional: true
@@ -507,6 +556,8 @@ snapshots:
   '@types/node@26.6.11':
     dependencies:
       undici-types: 8.9.0
+
+  eslint-plugin-no-only-tests@3.4.0: {}
 
   oxfmt@0.79.0:
     dependencies:

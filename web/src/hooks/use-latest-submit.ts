@@ -88,6 +88,16 @@ export function useLatestSubmit<Values extends FieldValues>(
     return next.current !== null;
   }
 
+  async function saveValid(): Promise<Values | null> {
+    let saved: Values | null = null;
+
+    await form.handleSubmit(async (values) => {
+      saved = (await save(values)) ? values : null;
+    })();
+
+    return saved;
+  }
+
   async function submitLatest() {
     const typed = structuredClone(form.getValues());
     const alreadySaved = savedInRun.current;
@@ -99,15 +109,9 @@ export function useLatestSubmit<Values extends FieldValues>(
       return;
     }
 
-    const outcome: { saved: Values | null } = { saved: null };
-
     setSavedEarlier(null);
 
-    await form.handleSubmit(async (values) => {
-      outcome.saved = (await save(values)) ? values : null;
-    })();
-
-    const { saved } = outcome;
+    const saved = await saveValid();
 
     if (saved === null) {
       if (next.current?.kind === 'submit') {

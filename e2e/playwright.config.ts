@@ -2,11 +2,10 @@ import { defineConfig, devices } from '@playwright/test';
 
 const browserServer = process.env.E2E_BROWSER_SERVER;
 
-export default defineConfig({
+const config = defineConfig({
   testDir: './tests',
   forbidOnly: process.env.CI !== undefined,
   retries: 0,
-  ...(process.env.CI === undefined ? { workers: '25%' } : {}),
 
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
 
@@ -15,7 +14,6 @@ export default defineConfig({
     timezoneId: 'UTC',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    ...(browserServer === undefined ? {} : { connectOptions: { wsEndpoint: browserServer } }),
   },
 
   projects: [
@@ -29,3 +27,13 @@ export default defineConfig({
     },
   ],
 });
+
+if (process.env.CI === undefined) {
+  config.workers = '25%';
+}
+
+if (browserServer !== undefined) {
+  config.use = { ...config.use, connectOptions: { wsEndpoint: browserServer } };
+}
+
+export default config;

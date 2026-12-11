@@ -29,8 +29,8 @@ export async function updateWorkspace(
   change: Partial<WorkspaceSettings>,
 ): Promise<void> {
   await client.updateWorkspace({
-    ...(change.timeZone === undefined ? {} : { timeZone: change.timeZone }),
-    ...(change.weekStart === undefined ? {} : { weekStart: toDayOfWeek(change.weekStart) }),
+    timeZone: change.timeZone,
+    weekStart: change.weekStart === undefined ? undefined : toDayOfWeek(change.weekStart),
   });
 }
 

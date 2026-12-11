@@ -38,6 +38,8 @@ export type Method =
 
 export type FakeBackend = ReturnType<typeof createFakeBackend>;
 
+type Workspace = { id: string; timeZone: string; weekStart: DayOfWeek };
+
 type Fault = {
   code: Code;
   afterWrite: boolean;
@@ -85,7 +87,9 @@ function addCalendarDays(value: string, days: number): string {
   return date.toISOString().slice(0, 10);
 }
 
-function periodRange(period: Period, date: string): { start: string; end: string } {
+type DateRange = { start: string; end: string };
+
+function periodRange(period: Period, date: string): DateRange {
   switch (period) {
     case Period.DAY: {
       return { start: date, end: date };
@@ -135,7 +139,7 @@ export function createFakeBackend() {
   const delays = new Map<Method, number>();
   const calls: Method[] = [];
   let signedIn = true;
-  let workspace: { id: string; timeZone: string; weekStart: DayOfWeek } = {
+  let workspace: Workspace = {
     id: 'workspace',
     timeZone,
     weekStart: DayOfWeek.MONDAY,
@@ -214,7 +218,7 @@ export function createFakeBackend() {
       dates: { start: protoDate(start), end: protoDate(end) },
       total: recorded.reduce((sum, candidate) => sum + candidate.amount, 0n),
       entryCount: recorded.length,
-      ...(target ? { target } : {}),
+      target,
     };
   }
 
@@ -257,7 +261,7 @@ export function createFakeBackend() {
       color: seed.color ?? BoardColor.TEAL,
       version: 1n,
       archived: seed.archived ?? false,
-      ...(seed.target ? { target: seed.target } : {}),
+      target: seed.target,
     });
 
     boards.set(created.id, created);
@@ -345,7 +349,7 @@ export function createFakeBackend() {
             } else {
               found.scheduledTarget = create(ScheduledTargetSchema, {
                 start: protoDate(addCalendarDays(periodRange(period, today()).end, 1)),
-                ...(request.target ? { target: request.target } : {}),
+                target: request.target,
               });
             }
 

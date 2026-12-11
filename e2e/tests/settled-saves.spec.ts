@@ -66,9 +66,9 @@ async function chooseThemesAtOnce(page: Page, choices: readonly Theme[]): Promis
 
   await page.evaluate((elements) => {
     for (const element of elements) {
-      if (element instanceof HTMLElement) {
-        element.click();
-      }
+      element?.dispatchEvent(
+        new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }),
+      );
     }
   }, options);
 }
