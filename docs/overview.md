@@ -118,7 +118,8 @@ reminders, notes and the AI assistant described below come later.
 - **Activities.** The active boards. Each board shows today's total with a one-click record action
   for today, period totals, target progress and the day grid. Selecting any day in the grid shows
   its entries for correction or removal and records more for that day. The target is set and
-  changed on the board itself; the board's menu renames it, changes its color and archives it.
+  changed on the board itself; the board's menu changes its color, renames it, changes its amount
+  per tap and archives it.
 - **Archive.** Archived boards with their history, read-only, each with a restore action.
 - **Settings.** The account, sign-out, the workspace timezone and week start, and the appearance:
   light, dark or the system setting, remembered per device. A settings change saves as soon as it
@@ -148,7 +149,6 @@ The design also covers screens that come with the planner, tasks, notes and assi
 - **Notes.** Notes attached to tasks and blocks, shown inline.
 - **Planner views.** Day, week and month views of blocks.
 - **Analytics.** Completed, missed and skipped blocks with skip reasons.
-- **Board settings.** Renaming a board and changing its click amount.
 - **Settings.** Notification devices and assistant connections.
 
 Every screen works from a 320 px wide phone to a 1920 px wide desktop without horizontal page

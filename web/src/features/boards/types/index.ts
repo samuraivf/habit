@@ -1,6 +1,12 @@
 import type { z } from 'zod';
 
-import type { boardSchema, entrySchema, renameSchema, targetSchema } from '../schemas';
+import type {
+  boardSchema,
+  clickAmountSchema,
+  entrySchema,
+  renameSchema,
+  targetSchema,
+} from '../schemas';
 
 export type BoardColor = 'teal' | 'blue' | 'violet' | 'rose' | 'amber' | 'green';
 
@@ -85,6 +91,8 @@ export type Entry = {
 export type BoardInput = z.infer<typeof boardSchema>;
 
 export type RenameInput = z.infer<typeof renameSchema>;
+
+export type ClickAmountInput = z.infer<ReturnType<typeof clickAmountSchema>>;
 
 export type TargetInput = z.infer<ReturnType<typeof targetSchema>>;
 

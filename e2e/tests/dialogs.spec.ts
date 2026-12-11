@@ -31,7 +31,12 @@ test('the target is set and changed from the board, not from its menu', async ({
   const board = await createBoard(page, name);
   const menu = await boardActions(page, name);
 
-  await expect(menu.getByRole('menuitem')).toHaveText(['Change color', 'Rename', 'Archive']);
+  await expect(menu.getByRole('menuitem')).toHaveText([
+    'Change color',
+    'Rename',
+    'Change amount per tap',
+    'Archive',
+  ]);
 
   await page.keyboard.press('Escape');
 

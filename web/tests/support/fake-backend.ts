@@ -393,6 +393,7 @@ export function createFakeBackend() {
             const found = board(request.id, request.version);
 
             found.name = request.name ?? found.name;
+            found.clickAmount = request.clickAmount ?? found.clickAmount;
             found.color = request.color ?? found.color;
             found.version += 1n;
             leave(fault);

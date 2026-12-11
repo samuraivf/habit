@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { useShownBusy } from '@/hooks/use-shown-busy';
 import { useClients } from '@/lib/api-context';
 
-import { changeBoardColor } from '../api/boards';
+import { changeBoard } from '../api/boards';
 import { boardChangeMessage } from '../errors';
 import type { Board, BoardColor } from '../types';
 import { latestVersion } from '../utils/version';
@@ -20,11 +20,7 @@ export function useColorChoice(board: Board, onClose: () => void) {
 
   const change = useMutation({
     mutationFn: async ({ color, version }: { color: BoardColor; version: bigint }) =>
-      changeBoardColor(
-        clients,
-        { ...board, version: latestVersion(board.version, version) },
-        color,
-      ),
+      changeBoard(clients, { ...board, version: latestVersion(board.version, version) }, { color }),
     onError: refreshAfterFailure,
   });
 

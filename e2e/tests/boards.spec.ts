@@ -5,6 +5,7 @@ import {
   boardFormField,
   chooseUnit,
   createBoard,
+  dayCell,
   openBoardAction,
   openBoardForm,
   recordButton,
@@ -12,7 +13,7 @@ import {
   uniqueName,
   unitField,
 } from '../support/boards';
-import { today } from '../support/calendar';
+import { shortDayName, today } from '../support/calendar';
 import { expect, test } from '../support/fixtures';
 import { openSection } from '../support/identity';
 import { expectBelow } from '../support/layout';
@@ -180,6 +181,36 @@ test('a renamed board keeps its history and reaches another device', async ({
 
   await expect(recordedEntries(boardCard(other, renamed), 1, date)).toBeVisible();
   await expect(boardCard(other, name)).toHaveCount(0);
+});
+
+test('a changed amount per tap applies to new taps only and reaches another device', async ({
+  signedIn: page,
+  openDevice,
+  alice,
+}) => {
+  const name = uniqueName('Tap');
+  const board = await createBoard(page, name, { unit: 'hours', amount: '1' });
+  const date = await today(page);
+
+  await recordButton(board, '1 hour', name).click();
+  await expect(recordedEntries(board, 1, date)).toBeVisible();
+
+  await openBoardAction(page, name, 'Change amount per tap');
+
+  const dialog = page.getByRole('dialog', { name: `Amount per tap for ${name}`, exact: true });
+
+  await dialog.getByRole('textbox', { name: 'Amount per tap', exact: true }).fill('0.5');
+  await dialog.getByRole('button', { name: 'Save amount', exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+
+  await recordButton(board, '0.5 hours', name).click();
+  await expect(dayCell(board, date, date)).toHaveAccessibleName(
+    `${shortDayName(date, date)}: 1.5 hours, 2 entries`,
+  );
+
+  const other = await openDevice(alice);
+
+  await expect(recordButton(boardCard(other, name), '0.5 hours', name)).toBeVisible();
 });
 
 test('an archived board is read-only until it is restored', async ({ signedIn: page }) => {
