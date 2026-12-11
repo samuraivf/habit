@@ -10,15 +10,17 @@ obligations visible with reminders, and writing Markdown notes. Each user has a 
 - `web/src`: `app` composes the routes, `features/<name>` holds api, components, hooks, schemas,
   types, errors and utils of one feature, `lib` and `utils` hold shared code, and
   `components/ui` is shadcn output. Features do not import each other.
-- `skills` plugin (`~/projects/skills`): the general Go, TypeScript, PostgreSQL, Protobuf,
-  logging, metrics, writing and workflow skills, and the `reviewer` and `qa` agents.
-- `.claude/skills/ui-ux`: how to design, build and verify web UI, with examples of good and bad.
+- `skills` plugin (`~/Projects/skills`): the general skills, such as `workflow`, `ui`, `go`,
+  `typescript`, `testing` and `writing`, and the `reviewer` and `qa` agents.
+- `.claude/skills/ui-ux`: habit's design source, components and UI checks, on top of the plugin's
+  `ui` skill.
 - `.claude/skills/domain-invariants`: habit's rules for recording, targets, recurrence and
   reminders, with their test cases and QA journeys.
 
 ## Rules
 
-- UI changes follow the `ui-ux` skill and the design artifact it names.
+- UI changes follow the plugin's `ui` skill, then the `ui-ux` skill and the design artifact it
+  names.
 - Behavior changes follow `docs/overview.md` and update it when the behavior changes.
 - Implementation, independent review and QA follow the `workflow` skill.
 - Nothing is deployed. Change the init migration and the Protobuf contract in place instead of
